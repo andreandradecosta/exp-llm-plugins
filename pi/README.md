@@ -69,6 +69,20 @@ A configuração é por usuário, no diretório retornado por `getAgentDir()` do
 (normalmente `~/.pi/agent`, ou o valor de `PI_CODING_AGENT_DIR`). Nada é salvo
 no projeto.
 
+### Certificados corporativos
+
+Se o gateway usar uma CA privada e o Node relatar erros como
+`UNABLE_TO_GET_ISSUER_CERT_LOCALLY` ou `SELF_SIGNED_CERT_IN_CHAIN`, informe o
+arquivo PEM da CA antes de iniciar o Pi:
+
+```sh
+export NODE_EXTRA_CA_CERTS=/caminho/para/ca-corporativa.pem
+pi
+```
+
+O `export` pode ser mantido no profile do shell. A variável precisa estar
+presente na inicialização do processo; não desabilite a validação TLS.
+
 ### Configuração avançada
 
 Use `/exp-configure` para informar ou substituir o endpoint salvo e, ainda, o

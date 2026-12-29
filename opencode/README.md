@@ -96,6 +96,26 @@ inicialização do server também solicita a atualização do catálogo. Eventos
 nativos `credential.updated` e `credential.switched` fazem novas descobertas
 após login, troca ou remoção da conta, desde que o endpoint esteja configurado.
 
+### Certificados corporativos
+
+Se o gateway usar uma CA privada, configure `NODE_EXTRA_CA_CERTS` com o arquivo
+PEM da CA. No modo standalone, defina a variável ao iniciar o processo:
+
+```sh
+NODE_EXTRA_CA_CERTS=/caminho/para/ca-corporativa.pem opencode --standalone
+```
+
+Com o serviço gerenciado, um `export` no shell do cliente não alcança
+necessariamente o server. Persista a variável no serviço e o inicie novamente:
+
+```sh
+opencode service set env NODE_EXTRA_CA_CERTS /caminho/para/ca-corporativa.pem
+opencode service start
+```
+
+A variável deve estar presente na inicialização do processo; não desabilite a
+validação TLS.
+
 ## Descoberta e metadados
 
 Com o Bearer da credencial nativa ativa, o server consulta, apenas para
